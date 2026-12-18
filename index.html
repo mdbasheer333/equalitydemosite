@@ -509,73 +509,218 @@
         <h2>Playwright AND / OR / Filter Locators Demo</h2>
         <p>Use <code>.and()</code> to require both locator conditions, <code>.or()</code> to match either locator, and
             <code>.filter()</code> to narrow an existing locator.</p>
+        <style>
+            #and-or-locators .live-demo-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px;
+            }
 
-        <h3>AND Example</h3>
-        
-        <div id="andLocatorTargets">
-            <button class="and-or-button" data-purpose="save" id="saveAndBtn">Save</button>
-            <button class="and-or-button" data-purpose="cancel" id="cancelAndBtn">Cancel</button>
+            #and-or-locators .live-demo-card {
+                border: 1px solid #d7e3f4;
+                border-radius: 8px;
+                padding: 14px;
+                background: #fbfdff;
+            }
+
+            #and-or-locators .match-summary {
+                display: inline-block;
+                margin-top: 8px;
+                padding: 5px 9px;
+                border-radius: 999px;
+                background: #e8f3ff;
+                color: #005bb5;
+                font-weight: bold;
+            }
+
+            #and-or-locators .and-or-button.is-match,
+            #and-or-locators .status-card.is-match,
+            #and-or-locators .filter-row.is-match {
+                outline: 3px solid #22a06b;
+                background: #edf9f3;
+            }
+
+            #and-or-locators .status-card,
+            #and-or-locators .filter-row {
+                padding: 10px;
+                margin: 6px 0;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                transition: opacity 0.15s, background 0.15s;
+            }
+
+            #and-or-locators .status-card.is-hidden,
+            #and-or-locators .filter-row.is-hidden {
+                display: none;
+            }
+
+            #and-or-locators .status-badge,
+            #and-or-locators .assignee-badge {
+                display: inline-block;
+                margin-left: 6px;
+                padding: 2px 7px;
+                border-radius: 999px;
+                background: #eef1f5;
+                color: #333;
+                font-size: 13px;
+            }
+        </style>
+
+        <div class="live-demo-grid">
+            <div class="live-demo-card">
+                <h3>AND: Match both conditions</h3>
+                <p>Choose a style and a state. Only buttons that satisfy <strong>both</strong> conditions are matched.</p>
+                <label for="andStyle">Style:</label>
+                <select id="andStyle">
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                </select>
+                <label for="andState">State:</label>
+                <select id="andState">
+                    <option value="enabled">Enabled</option>
+                    <option value="disabled">Disabled</option>
+                </select>
+
+                <div id="andLocatorTargets">
+                    <button class="and-or-button" data-style="primary" data-state="enabled" id="saveAndBtn">Save</button>
+                    <button class="and-or-button" data-style="secondary" data-state="enabled" id="cancelAndBtn">Cancel</button>
+                    <button class="and-or-button" data-style="primary" data-state="disabled" id="archiveAndBtn" disabled>Archive</button>
+                </div>
+                <span id="andMatchSummary" class="match-summary">AND matches: 1</span>
+                <p id="andLocatorResult">Live AND locator: primary + enabled</p>
+            </div>
+
+            <div class="live-demo-card">
+                <h3>OR: Match either status</h3>
+                <p>Turn statuses on or off. Cards from <strong>either</strong> selected status remain visible.</p>
+                <label><input type="checkbox" class="or-status" value="open" checked> Open</label>
+                <label><input type="checkbox" class="or-status" value="in-progress" checked> In Progress</label>
+                <label><input type="checkbox" class="or-status" value="resolved"> Resolved</label>
+
+                <div id="orLocatorTargets">
+                    <div class="status-card" data-status="open" id="openOrCard">Fix login timeout <span class="status-badge">Open</span></div>
+                    <div class="status-card" data-status="in-progress" id="progressOrCard">Update profile page <span class="status-badge">In Progress</span></div>
+                    <div class="status-card" data-status="resolved" id="resolvedOrCard">Resolve payment alert <span class="status-badge">Resolved</span></div>
+                </div>
+                <span id="orMatchSummary" class="match-summary">OR matches: 2</span>
+                <p id="orLocatorResult">Live OR locator: open or in-progress</p>
+            </div>
+
+            <div class="live-demo-card">
+                <h3>Filter: Narrow existing results</h3>
+                <p>Start with all tasks, then narrow them by text and assignee as the controls change.</p>
+                <label for="filterText">Search title:</label>
+                <input type="text" id="filterText" placeholder="Try: payment or profile">
+                <label for="filterAssignee">Assignee:</label>
+                <select id="filterAssignee">
+                    <option value="">All assignees</option>
+                    <option value="alex">Alex</option>
+                    <option value="maya">Maya</option>
+                </select>
+
+                <div id="filterLocatorTargets">
+                    <div class="filter-row" data-assignee="alex" id="profileFilterRow">Update profile page <span class="assignee-badge">Alex</span></div>
+                    <div class="filter-row" data-assignee="maya" id="paymentFilterRow">Resolve payment issue <span class="assignee-badge">Maya</span></div>
+                    <div class="filter-row" data-assignee="alex" id="loginFilterRow">Fix login timeout <span class="assignee-badge">Alex</span></div>
+                </div>
+                <span id="filterMatchSummary" class="match-summary">Filter matches: 3</span>
+                <p id="filterLocatorResult">Live filter: all tasks</p>
+            </div>
         </div>
 
-        <h3>OR Example</h3>
-        
-        <div id="orLocatorTargets">
-            <button class="and-or-button" id="submitOrBtn">Submit</button>
-            <button class="and-or-button" id="continueOrBtn">Continue</button>
-            <button class="and-or-button" id="backOrBtn">Back</button>
-        </div>
-
-        <h3>Filter Examples</h3>
-        
-        <div id="filterLocatorTargets">
-            <button class="filter-button" data-status="approved" id="approveFilterBtn">Approve Request</button>
-            <button class="filter-button" data-status="rejected" id="rejectFilterBtn">Reject Request</button>
-            <ul style="padding-left: 20px;">
-                <li class="filter-row" id="profileFilterRow">Profile <button class="filter-edit-button">Edit</button></li>
-                <li class="filter-row" id="settingsFilterRow">Settings <button class="filter-edit-button">Edit</button></li>
-            </ul>
-        </div>
-
-        <p id="andOrLocatorResult"></p>
+        <p id="andOrLocatorResult" aria-live="polite"></p>
 
         <script>
-            document.querySelectorAll('#andLocatorTargets .and-or-button').forEach((button) => {
+            const andStyle = document.getElementById('andStyle');
+            const andState = document.getElementById('andState');
+            const andButtons = document.querySelectorAll('#andLocatorTargets .and-or-button');
+
+            function updateAndDemo() {
+                let matchCount = 0;
+                andButtons.forEach((button) => {
+                    const matched = button.dataset.style === andStyle.value &&
+                        button.dataset.state === andState.value;
+                    button.classList.toggle('is-match', matched);
+                    if (matched) matchCount++;
+                });
+
+                document.getElementById('andMatchSummary').textContent = `AND matches: ${matchCount}`;
+                document.getElementById('andLocatorResult').textContent =
+                    `Live AND locator: ${andStyle.value} + ${andState.value}`;
+                document.getElementById('andOrLocatorResult').textContent =
+                    `${matchCount} button${matchCount === 1 ? '' : 's'} satisfy both selected conditions.`;
+            }
+
+            andStyle.addEventListener('change', updateAndDemo);
+            andState.addEventListener('change', updateAndDemo);
+            andButtons.forEach((button) => {
                 button.addEventListener('click', () => {
-                    const isMatched = button.dataset.purpose === 'save';
                     document.getElementById('andOrLocatorResult').textContent =
-                        isMatched
-                            ? `AND locator matched: ${button.textContent}`
-                            : `AND locator excluded: ${button.textContent}`;
+                        `AND match clicked: ${button.textContent}`;
                 });
             });
 
-            document.querySelectorAll('#orLocatorTargets .and-or-button').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const isMatched = button.textContent === 'Submit' || button.textContent === 'Continue';
-                    document.getElementById('andOrLocatorResult').textContent =
-                        isMatched
-                            ? `OR locator matched: ${button.textContent}`
-                            : `OR locator excluded: ${button.textContent}`;
-                });
-            });
+            const orStatusControls = document.querySelectorAll('.or-status');
+            const statusCards = document.querySelectorAll('#orLocatorTargets .status-card');
 
-            document.querySelectorAll('#filterLocatorTargets .filter-button').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const isFilteredByText = button.textContent.includes('Approve');
-                    document.getElementById('andOrLocatorResult').textContent =
-                        isFilteredByText
-                            ? `Filter by hasText matched: ${button.textContent}`
-                            : `Filter by hasText excluded: ${button.textContent}`;
-                });
-            });
+            function updateOrDemo() {
+                const selectedStatuses = Array.from(orStatusControls)
+                    .filter((control) => control.checked)
+                    .map((control) => control.value);
+                let matchCount = 0;
 
-            document.querySelectorAll('#filterLocatorTargets .filter-edit-button').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const rowName = button.parentElement.textContent.replace('Edit', '').trim();
-                    document.getElementById('andOrLocatorResult').textContent =
-                        `Filter by has matched: ${rowName} row`;
+                statusCards.forEach((card) => {
+                    const matched = selectedStatuses.includes(card.dataset.status);
+                    card.classList.toggle('is-match', matched);
+                    card.classList.toggle('is-hidden', !matched);
+                    if (matched) matchCount++;
                 });
-            });
+
+                document.getElementById('orMatchSummary').textContent = `OR matches: ${matchCount}`;
+                document.getElementById('orLocatorResult').textContent =
+                    selectedStatuses.length
+                        ? `Live OR locator: ${selectedStatuses.join(' or ')}`
+                        : 'Live OR locator: no statuses selected';
+                document.getElementById('andOrLocatorResult').textContent =
+                    `${matchCount} task card${matchCount === 1 ? '' : 's'} matched one of the selected statuses.`;
+            }
+
+            orStatusControls.forEach((control) => control.addEventListener('change', updateOrDemo));
+
+            const filterText = document.getElementById('filterText');
+            const filterAssignee = document.getElementById('filterAssignee');
+            const filterRows = document.querySelectorAll('#filterLocatorTargets .filter-row');
+
+            function updateFilterDemo() {
+                const search = filterText.value.trim().toLowerCase();
+                const assignee = filterAssignee.value;
+                let matchCount = 0;
+
+                filterRows.forEach((row) => {
+                    const matchesText = !search || row.textContent.toLowerCase().includes(search);
+                    const matchesAssignee = !assignee || row.dataset.assignee === assignee;
+                    const matched = matchesText && matchesAssignee;
+                    row.classList.toggle('is-match', matched);
+                    row.classList.toggle('is-hidden', !matched);
+                    if (matched) matchCount++;
+                });
+
+                document.getElementById('filterMatchSummary').textContent = `Filter matches: ${matchCount}`;
+                const filters = [];
+                if (search) filters.push(`hasText("${search}")`);
+                if (assignee) filters.push(`assignee="${assignee}"`);
+                document.getElementById('filterLocatorResult').textContent =
+                    filters.length ? `Live filter: ${filters.join(' + ')}` : 'Live filter: all tasks';
+                document.getElementById('andOrLocatorResult').textContent =
+                    `${matchCount} task${matchCount === 1 ? '' : 's'} remain after the filters were applied.`;
+            }
+
+            filterText.addEventListener('input', updateFilterDemo);
+            filterAssignee.addEventListener('change', updateFilterDemo);
+
+            updateAndDemo();
+            updateOrDemo();
+            updateFilterDemo();
         </script>
     </section>
 
