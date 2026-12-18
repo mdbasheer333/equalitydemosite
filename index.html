@@ -628,6 +628,59 @@
             </div>
         </div>
 
+        <h3>Real-world Playwright Examples</h3>
+        <div class="live-demo-grid">
+            <div class="live-demo-card" id="checkoutAndExample">
+                <h4><code>and()</code>: Select the checkout button precisely</h4>
+                <p>Both buttons have the same accessible name. The test ID narrows the locator to the actual checkout action.</p>
+                <button data-testid="checkout-submit" type="button">Place order</button>
+                <button type="button">Place order</button>
+                <pre><code>const checkout = page.locator('#checkoutAndExample');
+const placeOrder = checkout
+  .getByRole('button', { name: 'Place order', exact: true })
+  .and(checkout.getByTestId('checkout-submit'));
+
+await expect(placeOrder).toHaveCount(1);
+await placeOrder.click();</code></pre>
+            </div>
+
+            <div class="live-demo-card" id="checkoutOrExample">
+                <h4><code>or()</code>: Match the action for either checkout step</h4>
+                <p>The checkout button changes label between steps. Switch the demo to see each alternative.</p>
+                <button id="checkoutOrAction" type="button">Continue to payment</button>
+                <button id="switchCheckoutOrAction" type="button">Switch checkout step</button>
+                <pre><code>const checkout = page.locator('#checkoutOrExample');
+const action = checkout
+  .getByRole('button', { name: 'Continue to payment', exact: true })
+  .or(checkout.getByRole('button', { name: 'Place order', exact: true }));
+
+await expect(action).toHaveCount(1);
+await action.click();</code></pre>
+            </div>
+
+            <div class="live-demo-card" id="productFilterExample">
+                <h4><code>filter()</code>: Add a specific product to the cart</h4>
+                <p>Find the product card by its heading, then click the Add to cart button inside that card.</p>
+                <article class="filter-row">
+                    <h5>Wireless Mouse</h5>
+                    <p>Ergonomic Bluetooth mouse</p>
+                    <button type="button">Add to cart</button>
+                </article>
+                <article class="filter-row">
+                    <h5>Wireless Keyboard</h5>
+                    <p>Compact mechanical keyboard</p>
+                    <button type="button">Add to cart</button>
+                </article>
+                <pre><code>const mouse = page
+  .getByRole('article')
+  .filter({
+    has: page.getByRole('heading', { name: 'Wireless Mouse', exact: true }),
+  });
+
+await mouse.getByRole('button', { name: 'Add to cart' }).click();</code></pre>
+            </div>
+        </div>
+
         <p id="andOrLocatorResult" aria-live="polite"></p>
 
         <script>
@@ -717,6 +770,37 @@
 
             filterText.addEventListener('input', updateFilterDemo);
             filterAssignee.addEventListener('change', updateFilterDemo);
+
+            document.querySelectorAll('#checkoutAndExample button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    document.getElementById('andOrLocatorResult').textContent =
+                        button.dataset.testid === 'checkout-submit'
+                            ? 'AND locator matched the checkout button.'
+                            : 'The matching button name alone does not identify the checkout action.';
+                });
+            });
+
+            const checkoutOrAction = document.getElementById('checkoutOrAction');
+            checkoutOrAction.addEventListener('click', () => {
+                document.getElementById('andOrLocatorResult').textContent =
+                    `OR locator matched: ${checkoutOrAction.textContent}.`;
+            });
+
+            document.getElementById('switchCheckoutOrAction').addEventListener('click', () => {
+                checkoutOrAction.textContent = checkoutOrAction.textContent === 'Continue to payment'
+                    ? 'Place order'
+                    : 'Continue to payment';
+                document.getElementById('andOrLocatorResult').textContent =
+                    `Checkout step changed: ${checkoutOrAction.textContent}.`;
+            });
+
+            document.querySelectorAll('#productFilterExample article button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const productName = button.closest('article').querySelector('h5').textContent;
+                    document.getElementById('andOrLocatorResult').textContent =
+                        `Added ${productName} to the cart.`;
+                });
+            });
 
             updateAndDemo();
             updateOrDemo();
