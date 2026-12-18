@@ -566,67 +566,7 @@
             }
         </style>
 
-        <div class="live-demo-grid">
-            <div class="live-demo-card">
-                <h3>AND: Match both conditions</h3>
-                <p>Choose a style and a state. Only buttons that satisfy <strong>both</strong> conditions are matched.</p>
-                <label for="andStyle">Style:</label>
-                <select id="andStyle">
-                    <option value="primary">Primary</option>
-                    <option value="secondary">Secondary</option>
-                </select>
-                <label for="andState">State:</label>
-                <select id="andState">
-                    <option value="enabled">Enabled</option>
-                    <option value="disabled">Disabled</option>
-                </select>
-
-                <div id="andLocatorTargets">
-                    <button class="and-or-button" data-style="primary" data-state="enabled" id="saveAndBtn">Save</button>
-                    <button class="and-or-button" data-style="secondary" data-state="enabled" id="cancelAndBtn">Cancel</button>
-                    <button class="and-or-button" data-style="primary" data-state="disabled" id="archiveAndBtn" disabled>Archive</button>
-                </div>
-                <span id="andMatchSummary" class="match-summary">AND matches: 1</span>
-                <p id="andLocatorResult">Live AND locator: primary + enabled</p>
-            </div>
-
-            <div class="live-demo-card">
-                <h3>OR: Match either status</h3>
-                <p>Turn statuses on or off. Cards from <strong>either</strong> selected status remain visible.</p>
-                <label><input type="checkbox" class="or-status" value="open" checked> Open</label>
-                <label><input type="checkbox" class="or-status" value="in-progress" checked> In Progress</label>
-                <label><input type="checkbox" class="or-status" value="resolved"> Resolved</label>
-
-                <div id="orLocatorTargets">
-                    <div class="status-card" data-status="open" id="openOrCard">Fix login timeout <span class="status-badge">Open</span></div>
-                    <div class="status-card" data-status="in-progress" id="progressOrCard">Update profile page <span class="status-badge">In Progress</span></div>
-                    <div class="status-card" data-status="resolved" id="resolvedOrCard">Resolve payment alert <span class="status-badge">Resolved</span></div>
-                </div>
-                <span id="orMatchSummary" class="match-summary">OR matches: 2</span>
-                <p id="orLocatorResult">Live OR locator: open or in-progress</p>
-            </div>
-
-            <div class="live-demo-card">
-                <h3>Filter: Narrow existing results</h3>
-                <p>Start with all tasks, then narrow them by text and assignee as the controls change.</p>
-                <label for="filterText">Search title:</label>
-                <input type="text" id="filterText" placeholder="Try: payment or profile">
-                <label for="filterAssignee">Assignee:</label>
-                <select id="filterAssignee">
-                    <option value="">All assignees</option>
-                    <option value="alex">Alex</option>
-                    <option value="maya">Maya</option>
-                </select>
-
-                <div id="filterLocatorTargets">
-                    <div class="filter-row" data-assignee="alex" id="profileFilterRow">Update profile page <span class="assignee-badge">Alex</span></div>
-                    <div class="filter-row" data-assignee="maya" id="paymentFilterRow">Resolve payment issue <span class="assignee-badge">Maya</span></div>
-                    <div class="filter-row" data-assignee="alex" id="loginFilterRow">Fix login timeout <span class="assignee-badge">Alex</span></div>
-                </div>
-                <span id="filterMatchSummary" class="match-summary">Filter matches: 3</span>
-                <p id="filterLocatorResult">Live filter: all tasks</p>
-            </div>
-        </div>
+        
 
         <h3>Real-world Playwright Examples</h3>
         <div class="live-demo-grid">
