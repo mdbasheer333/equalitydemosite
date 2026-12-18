@@ -508,7 +508,8 @@
     <section id="and-or-locators">
         <h2>Playwright AND / OR / Filter Locators Demo</h2>
         <p>Use <code>.and()</code> to require both locator conditions, <code>.or()</code> to match either locator, and
-            <code>.filter()</code> to narrow an existing locator.</p>
+            <code>.filter()</code> to narrow an existing locator.
+        </p>
         <style>
             #and-or-locators .live-demo-grid {
                 display: grid;
@@ -571,24 +572,25 @@
             }
         </style>
 
-        
+
 
         <h3>Real-world Playwright Examples</h3>
         <div class="live-demo-grid">
             <div class="live-demo-card" id="checkoutAndExample">
                 <h4><code>and()</code>: Select the checkout button precisely</h4>
-                <p>Both buttons have the same accessible name. The test ID narrows the locator to the actual checkout action.</p>
-                <button data-testid="checkout-submit" type="button">Place order</button>
-                <button type="button">Place order</button>
-                
+                <p>Both buttons have the same accessible name. The test ID narrows the locator to the actual checkout
+                    action.</p>
+                <button data-testid="ck-submit" type="button">Place order</button>
+                <button data-testid="pk-submit" type="button">Place order</button>
+
             </div>
 
             <div class="live-demo-card" id="checkoutOrExample">
-                <h4><code>or()</code>: Match the action for either checkout step</h4>
-                <p>The checkout button changes label between steps. Switch the demo to see each alternative.</p>
-                <button id="checkoutOrAction" type="button">Continue to payment</button>
-                <button id="switchCheckoutOrAction" type="button">Switch checkout step</button>
-                
+                <h4><code>or()</code>: Match the login button with a random label</h4>
+                <p>The button is displayed as Login To App or Sign In To App based on a random number.</p>
+                <button type="button">Login To App</button>
+                <p class="random-login-value"></p>
+
             </div>
 
             <div class="live-demo-card" id="productFilterExample">
@@ -604,7 +606,7 @@
                     <p>Compact mechanical keyboard</p>
                     <button type="button">Add to cart</button>
                 </article>
-               
+
             </div>
         </div>
 
@@ -613,8 +615,15 @@
         <script>
             const andOrSection = document.getElementById('and-or-locators');
             const clickResult = document.getElementById('andOrLocatorResult');
-            const checkoutOrAction = document.getElementById('checkoutOrAction');
+            const loginToAppAction = document.querySelector('#checkoutOrExample button');
             let lastClickedTarget;
+
+            const randomNumbers = new Uint32Array(1);
+            window.crypto.getRandomValues(randomNumbers);
+            const randomValue = (randomNumbers[0] % 10) + 1;
+            loginToAppAction.textContent = randomValue < 5 ? 'Login To App' : 'Sign In To App';
+            document.querySelector('#checkoutOrExample .random-login-value').textContent =
+                `Random value: ${randomValue} (${randomValue < 5 ? 'less than 5' : '5 or greater'})`;
 
             andOrSection.addEventListener('click', (event) => {
                 if (!(event.target instanceof Element)) return;
@@ -629,13 +638,8 @@
                     message = button.dataset.testid === 'checkout-submit'
                         ? 'AND: clicked "Place order" (the button with the checkout-submit test ID).'
                         : 'AND: clicked "Place order" (the button without the checkout-submit test ID).';
-                } else if (button.id === 'switchCheckoutOrAction') {
-                    checkoutOrAction.textContent = checkoutOrAction.textContent === 'Continue to payment'
-                        ? 'Place order'
-                        : 'Continue to payment';
-                    message = `OR: clicked "Switch checkout step"; the action is now "${checkoutOrAction.textContent}".`;
-                } else if (button.id === 'checkoutOrAction') {
-                    message = `OR: clicked "${checkoutOrAction.textContent}".`;
+                } else if (button.closest('#checkoutOrExample')) {
+                    message = `OR: clicked "${loginToAppAction.textContent}".`;
                 } else {
                     const product = button.closest('#productFilterExample article');
                     if (!product) return;
