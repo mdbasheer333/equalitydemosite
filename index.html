@@ -564,6 +564,11 @@
                 color: #333;
                 font-size: 13px;
             }
+
+            #and-or-locators .last-clicked {
+                outline: 3px solid #22a06b;
+                background: #edf9f3;
+            }
         </style>
 
         
@@ -606,127 +611,45 @@
         <p id="andOrLocatorResult" aria-live="polite"></p>
 
         <script>
-            const andStyle = document.getElementById('andStyle');
-            const andState = document.getElementById('andState');
-            const andButtons = document.querySelectorAll('#andLocatorTargets .and-or-button');
-
-            function updateAndDemo() {
-                let matchCount = 0;
-                andButtons.forEach((button) => {
-                    const matched = button.dataset.style === andStyle.value &&
-                        button.dataset.state === andState.value;
-                    button.classList.toggle('is-match', matched);
-                    if (matched) matchCount++;
-                });
-
-                document.getElementById('andMatchSummary').textContent = `AND matches: ${matchCount}`;
-                document.getElementById('andLocatorResult').textContent =
-                    `Live AND locator: ${andStyle.value} + ${andState.value}`;
-                document.getElementById('andOrLocatorResult').textContent =
-                    `${matchCount} button${matchCount === 1 ? '' : 's'} satisfy both selected conditions.`;
-            }
-
-            andStyle.addEventListener('change', updateAndDemo);
-            andState.addEventListener('change', updateAndDemo);
-            andButtons.forEach((button) => {
-                button.addEventListener('click', () => {
-                    document.getElementById('andOrLocatorResult').textContent =
-                        `AND match clicked: ${button.textContent}`;
-                });
-            });
-
-            const orStatusControls = document.querySelectorAll('.or-status');
-            const statusCards = document.querySelectorAll('#orLocatorTargets .status-card');
-
-            function updateOrDemo() {
-                const selectedStatuses = Array.from(orStatusControls)
-                    .filter((control) => control.checked)
-                    .map((control) => control.value);
-                let matchCount = 0;
-
-                statusCards.forEach((card) => {
-                    const matched = selectedStatuses.includes(card.dataset.status);
-                    card.classList.toggle('is-match', matched);
-                    card.classList.toggle('is-hidden', !matched);
-                    if (matched) matchCount++;
-                });
-
-                document.getElementById('orMatchSummary').textContent = `OR matches: ${matchCount}`;
-                document.getElementById('orLocatorResult').textContent =
-                    selectedStatuses.length
-                        ? `Live OR locator: ${selectedStatuses.join(' or ')}`
-                        : 'Live OR locator: no statuses selected';
-                document.getElementById('andOrLocatorResult').textContent =
-                    `${matchCount} task card${matchCount === 1 ? '' : 's'} matched one of the selected statuses.`;
-            }
-
-            orStatusControls.forEach((control) => control.addEventListener('change', updateOrDemo));
-
-            const filterText = document.getElementById('filterText');
-            const filterAssignee = document.getElementById('filterAssignee');
-            const filterRows = document.querySelectorAll('#filterLocatorTargets .filter-row');
-
-            function updateFilterDemo() {
-                const search = filterText.value.trim().toLowerCase();
-                const assignee = filterAssignee.value;
-                let matchCount = 0;
-
-                filterRows.forEach((row) => {
-                    const matchesText = !search || row.textContent.toLowerCase().includes(search);
-                    const matchesAssignee = !assignee || row.dataset.assignee === assignee;
-                    const matched = matchesText && matchesAssignee;
-                    row.classList.toggle('is-match', matched);
-                    row.classList.toggle('is-hidden', !matched);
-                    if (matched) matchCount++;
-                });
-
-                document.getElementById('filterMatchSummary').textContent = `Filter matches: ${matchCount}`;
-                const filters = [];
-                if (search) filters.push(`hasText("${search}")`);
-                if (assignee) filters.push(`assignee="${assignee}"`);
-                document.getElementById('filterLocatorResult').textContent =
-                    filters.length ? `Live filter: ${filters.join(' + ')}` : 'Live filter: all tasks';
-                document.getElementById('andOrLocatorResult').textContent =
-                    `${matchCount} task${matchCount === 1 ? '' : 's'} remain after the filters were applied.`;
-            }
-
-            filterText.addEventListener('input', updateFilterDemo);
-            filterAssignee.addEventListener('change', updateFilterDemo);
-
-            document.querySelectorAll('#checkoutAndExample button').forEach((button) => {
-                button.addEventListener('click', () => {
-                    document.getElementById('andOrLocatorResult').textContent =
-                        button.dataset.testid === 'checkout-submit'
-                            ? 'AND locator matched the checkout button.'
-                            : 'The matching button name alone does not identify the checkout action.';
-                });
-            });
-
+            const andOrSection = document.getElementById('and-or-locators');
+            const clickResult = document.getElementById('andOrLocatorResult');
             const checkoutOrAction = document.getElementById('checkoutOrAction');
-            checkoutOrAction.addEventListener('click', () => {
-                document.getElementById('andOrLocatorResult').textContent =
-                    `OR locator matched: ${checkoutOrAction.textContent}.`;
-            });
+            let lastClickedTarget;
 
-            document.getElementById('switchCheckoutOrAction').addEventListener('click', () => {
-                checkoutOrAction.textContent = checkoutOrAction.textContent === 'Continue to payment'
-                    ? 'Place order'
-                    : 'Continue to payment';
-                document.getElementById('andOrLocatorResult').textContent =
-                    `Checkout step changed: ${checkoutOrAction.textContent}.`;
-            });
+            andOrSection.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) return;
 
-            document.querySelectorAll('#productFilterExample article button').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const productName = button.closest('article').querySelector('h5').textContent;
-                    document.getElementById('andOrLocatorResult').textContent =
-                        `Added ${productName} to the cart.`;
-                });
-            });
+                const button = event.target.closest('button');
+                if (!button) return;
 
-            updateAndDemo();
-            updateOrDemo();
-            updateFilterDemo();
+                let clickedTarget = button;
+                let message;
+
+                if (button.closest('#checkoutAndExample')) {
+                    message = button.dataset.testid === 'checkout-submit'
+                        ? 'AND: clicked "Place order" (the button with the checkout-submit test ID).'
+                        : 'AND: clicked "Place order" (the button without the checkout-submit test ID).';
+                } else if (button.id === 'switchCheckoutOrAction') {
+                    checkoutOrAction.textContent = checkoutOrAction.textContent === 'Continue to payment'
+                        ? 'Place order'
+                        : 'Continue to payment';
+                    message = `OR: clicked "Switch checkout step"; the action is now "${checkoutOrAction.textContent}".`;
+                } else if (button.id === 'checkoutOrAction') {
+                    message = `OR: clicked "${checkoutOrAction.textContent}".`;
+                } else {
+                    const product = button.closest('#productFilterExample article');
+                    if (!product) return;
+
+                    clickedTarget = product;
+                    const productName = product.querySelector('h5').textContent.trim();
+                    message = `FILTER: clicked "Add to cart" for "${productName}".`;
+                }
+
+                lastClickedTarget?.classList.remove('last-clicked');
+                clickedTarget.classList.add('last-clicked');
+                lastClickedTarget = clickedTarget;
+                clickResult.textContent = message;
+            });
         </script>
     </section>
 
