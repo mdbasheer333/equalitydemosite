@@ -511,14 +511,14 @@
             <code>.filter()</code> to narrow an existing locator.</p>
 
         <h3>AND Example</h3>
-        <p><code>page.getByRole('button').and(page.locator('[data-purpose="save"]'))</code></p>
+        
         <div id="andLocatorTargets">
             <button class="and-or-button" data-purpose="save" id="saveAndBtn">Save</button>
             <button class="and-or-button" data-purpose="cancel" id="cancelAndBtn">Cancel</button>
         </div>
 
         <h3>OR Example</h3>
-        <p><code>page.getByRole('button', { name: 'Submit' }).or(page.getByRole('button', { name: 'Continue' }))</code></p>
+        
         <div id="orLocatorTargets">
             <button class="and-or-button" id="submitOrBtn">Submit</button>
             <button class="and-or-button" id="continueOrBtn">Continue</button>
@@ -526,8 +526,7 @@
         </div>
 
         <h3>Filter Examples</h3>
-        <p><code>page.locator('button').filter({ hasText: 'Approve' })</code></p>
-        <p><code>page.locator('li').filter({ has: page.getByRole('button', { name: 'Edit' }) })</code></p>
+        
         <div id="filterLocatorTargets">
             <button class="filter-button" data-status="approved" id="approveFilterBtn">Approve Request</button>
             <button class="filter-button" data-status="rejected" id="rejectFilterBtn">Reject Request</button>
