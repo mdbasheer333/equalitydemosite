@@ -635,13 +635,7 @@
                 <p>Both buttons have the same accessible name. The test ID narrows the locator to the actual checkout action.</p>
                 <button data-testid="checkout-submit" type="button">Place order</button>
                 <button type="button">Place order</button>
-                <pre><code>const checkout = page.locator('#checkoutAndExample');
-const placeOrder = checkout
-  .getByRole('button', { name: 'Place order', exact: true })
-  .and(checkout.getByTestId('checkout-submit'));
-
-await expect(placeOrder).toHaveCount(1);
-await placeOrder.click();</code></pre>
+                
             </div>
 
             <div class="live-demo-card" id="checkoutOrExample">
@@ -649,13 +643,7 @@ await placeOrder.click();</code></pre>
                 <p>The checkout button changes label between steps. Switch the demo to see each alternative.</p>
                 <button id="checkoutOrAction" type="button">Continue to payment</button>
                 <button id="switchCheckoutOrAction" type="button">Switch checkout step</button>
-                <pre><code>const checkout = page.locator('#checkoutOrExample');
-const action = checkout
-  .getByRole('button', { name: 'Continue to payment', exact: true })
-  .or(checkout.getByRole('button', { name: 'Place order', exact: true }));
-
-await expect(action).toHaveCount(1);
-await action.click();</code></pre>
+                
             </div>
 
             <div class="live-demo-card" id="productFilterExample">
@@ -671,13 +659,7 @@ await action.click();</code></pre>
                     <p>Compact mechanical keyboard</p>
                     <button type="button">Add to cart</button>
                 </article>
-                <pre><code>const mouse = page
-  .getByRole('article')
-  .filter({
-    has: page.getByRole('heading', { name: 'Wireless Mouse', exact: true }),
-  });
-
-await mouse.getByRole('button', { name: 'Add to cart' }).click();</code></pre>
+               
             </div>
         </div>
 
