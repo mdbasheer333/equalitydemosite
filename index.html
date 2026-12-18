@@ -131,6 +131,7 @@
         <li><a href="#advanced-interactions">Advanced Interactions</a></li>
         <li><a href="#file-upload-download">File Upload & Download</a></li>
         <li><a href="#getby-locators">getBy Locators</a></li>
+        <li><a href="#and-or-locators">AND / OR / Filter Locators</a></li>
         <li><a href="#right-click-demo">Right Click</a></li>
         <li><a href="#modal-demo">Modal Box</a></li>
         <li><a href="#table1">Table 1</a></li>
@@ -500,6 +501,82 @@
 
             // Optional: Pre-highlight the 2nd button (nth)
             colorButtons[1].style.border = '2px solid #0070f3';
+        </script>
+    </section>
+
+    <!-- AND / OR Locators Section -->
+    <section id="and-or-locators">
+        <h2>Playwright AND / OR / Filter Locators Demo</h2>
+        <p>Use <code>.and()</code> to require both locator conditions, <code>.or()</code> to match either locator, and
+            <code>.filter()</code> to narrow an existing locator.</p>
+
+        <h3>AND Example</h3>
+        <p><code>page.getByRole('button').and(page.locator('[data-purpose="save"]'))</code></p>
+        <div id="andLocatorTargets">
+            <button class="and-or-button" data-purpose="save" id="saveAndBtn">Save</button>
+            <button class="and-or-button" data-purpose="cancel" id="cancelAndBtn">Cancel</button>
+        </div>
+
+        <h3>OR Example</h3>
+        <p><code>page.getByRole('button', { name: 'Submit' }).or(page.getByRole('button', { name: 'Continue' }))</code></p>
+        <div id="orLocatorTargets">
+            <button class="and-or-button" id="submitOrBtn">Submit</button>
+            <button class="and-or-button" id="continueOrBtn">Continue</button>
+            <button class="and-or-button" id="backOrBtn">Back</button>
+        </div>
+
+        <h3>Filter Examples</h3>
+        <p><code>page.locator('button').filter({ hasText: 'Approve' })</code></p>
+        <p><code>page.locator('li').filter({ has: page.getByRole('button', { name: 'Edit' }) })</code></p>
+        <div id="filterLocatorTargets">
+            <button class="filter-button" data-status="approved" id="approveFilterBtn">Approve Request</button>
+            <button class="filter-button" data-status="rejected" id="rejectFilterBtn">Reject Request</button>
+            <ul style="padding-left: 20px;">
+                <li class="filter-row" id="profileFilterRow">Profile <button class="filter-edit-button">Edit</button></li>
+                <li class="filter-row" id="settingsFilterRow">Settings <button class="filter-edit-button">Edit</button></li>
+            </ul>
+        </div>
+
+        <p id="andOrLocatorResult"></p>
+
+        <script>
+            document.querySelectorAll('#andLocatorTargets .and-or-button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const isMatched = button.dataset.purpose === 'save';
+                    document.getElementById('andOrLocatorResult').textContent =
+                        isMatched
+                            ? `AND locator matched: ${button.textContent}`
+                            : `AND locator excluded: ${button.textContent}`;
+                });
+            });
+
+            document.querySelectorAll('#orLocatorTargets .and-or-button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const isMatched = button.textContent === 'Submit' || button.textContent === 'Continue';
+                    document.getElementById('andOrLocatorResult').textContent =
+                        isMatched
+                            ? `OR locator matched: ${button.textContent}`
+                            : `OR locator excluded: ${button.textContent}`;
+                });
+            });
+
+            document.querySelectorAll('#filterLocatorTargets .filter-button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const isFilteredByText = button.textContent.includes('Approve');
+                    document.getElementById('andOrLocatorResult').textContent =
+                        isFilteredByText
+                            ? `Filter by hasText matched: ${button.textContent}`
+                            : `Filter by hasText excluded: ${button.textContent}`;
+                });
+            });
+
+            document.querySelectorAll('#filterLocatorTargets .filter-edit-button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const rowName = button.parentElement.textContent.replace('Edit', '').trim();
+                    document.getElementById('andOrLocatorResult').textContent =
+                        `Filter by has matched: ${rowName} row`;
+                });
+            });
         </script>
     </section>
 
