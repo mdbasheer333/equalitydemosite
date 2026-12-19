@@ -108,6 +108,64 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.page-header {
+    margin-bottom: 20px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.brand-banner {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    border: 1px solid #d6dde6;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.social-links a:hover {
+    transform: translateY(-1px);
+    border-color: #0070f3;
+    box-shadow: 0 3px 8px rgba(0, 112, 243, 0.15);
+}
+
+.social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: #0a66c2;
+}
+
+.social-links a:last-child svg {
+    fill: #ff0000;
+}
+
 .highlight {
     background-color: yellow;
     font-weight: bold;
