@@ -2,119 +2,11 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
     <meta charset="UTF-8">
     <title>Playwright Demo Page</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
 
-        section {
-            border: 1px solid #ccc;
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: 8px;
-        }
-
-        h2 {
-            color: #0070f3;
-            margin-top: 0;
-        }
-
-        input,
-        select,
-        button {
-            margin: 5px 0;
-            padding: 6px;
-            font-size: 16px;
-        }
-
-        select {
-            border-radius: 5px;
-            border: 1px solid #0070f3;
-        }
-
-        button {
-            border-radius: 5px;
-            border: none;
-            background-color: #0070f3;
-            color: white;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #005bb5;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        table,
-        th,
-        td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f0f0f0;
-        }
-
-
-        #playwright-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 220px;
-            height: 100%;
-            background: #f8f9fa;
-            border-right: 1px solid #ddd;
-            padding: 20px 10px;
-            font-family: Arial, sans-serif;
-        }
-
-        #playwright-nav h3 {
-            margin-top: 0;
-            font-size: 18px;
-            color: #0070f3;
-            text-align: center;
-        }
-
-        #playwright-nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 20px 0 0 0;
-        }
-
-        #playwright-nav ul li {
-            margin: 8px 0;
-        }
-
-        #playwright-nav ul li a {
-            text-decoration: none;
-            color: #333;
-            padding: 6px 10px;
-            display: block;
-            border-radius: 4px;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        #playwright-nav ul li a:hover {
-            background: #0070f3;
-            color: #fff;
-        }
-
-        /* Push page content right of nav */
-        body {
-            margin-left: 240px;
-            font-family: Arial, sans-serif;
-        }
-    </style>
 </head>
 
 <!-- Navigation Menu -->
@@ -144,25 +36,16 @@
     <h1>Playwright Demo Page</h1>
 
     <!-- Test id demo -->
-    <section id="data-testid-demo" style="background:#e8f5e9; padding:20px; border-radius:8px; margin-bottom:20px;">
-        <button data-testid="myTestBtn" id="testidBtn"
-            style="background:#2e7d32; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Click
+    <section id="data-testid-demo" class="inline-style-1">
+        <button data-testid="myTestBtn" id="testidBtn" class="inline-style-2">Click
             Me 1</button>
-        <button data-qa-id="customBtn" id="customTestidBtn"
-            style="background:#f9a825; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Click
+        <button data-qa-id="customBtn" id="customTestidBtn" class="inline-style-3">Click
             Me 2</button>
-        <div id="testidMsg" style="display:none; margin-top:10px; color:#2e7d32; font-weight:bold;">You clicked the
+        <div id="testidMsg" class="inline-style-4">You clicked the
             button with data-testid!</div>
-        <div id="customTestidMsg" style="display:none; margin-top:10px; color:#f9a825; font-weight:bold;">You clicked
+        <div id="customTestidMsg" class="inline-style-5">You clicked
             the button with custom test ID!</div>
-        <script>
-            document.getElementById('testidBtn').addEventListener('click', () => {
-                document.getElementById('testidMsg').style.display = 'block';
-            });
-            document.getElementById('customTestidBtn').addEventListener('click', () => {
-                document.getElementById('customTestidMsg').style.display = 'block';
-            });
-        </script>
+
     </section>
 
     <!-- GetBy Locators Section -->
@@ -192,23 +75,7 @@
 
         <p id="getByResult"></p>
 
-        <script>
-            // Simple JS to show clicks/interactions
-            document.getElementById('loginBtn').addEventListener('click', () => {
-                document.getElementById('getByResult').textContent = 'Login button clicked!';
-            });
-            document.getElementById('cancelBtn').addEventListener('click', () => {
-                document.getElementById('getByResult').textContent = 'Cancel button clicked!';
-            });
-            document.getElementById('helpLink').addEventListener('click', (e) => {
-                e.preventDefault();
-                document.getElementById('getByResult').textContent = 'Help link clicked!';
-            });
-            document.getElementById('sampleImg').addEventListener('click', (e) => {
-                e.preventDefault();
-                document.getElementById('getByResult').textContent = 'image clicked!';
-            });
-        </script>
+
     </section>
 
     <!-- Text Input Section -->
@@ -220,14 +87,7 @@
         <button onclick="showName()">Show Entered Info</button>
         <p id="nameResult"></p>
 
-        <script>
-            function showName() {
-                const name = document.getElementById('name').value;
-                const email = document.getElementById('email').value;
-                alert(`Name: ${name}, Email: ${email}`);
-                document.getElementById('nameResult').textContent = `Entered Name: ${name}, Email: ${email}`;
-            }
-        </script>
+
     </section>
 
     <!-- Button Click Section -->
@@ -237,15 +97,7 @@
         <button id="btnGreet">Greet</button>
         <p id="clickResult"></p>
 
-        <script>
-            document.getElementById('btnClickMe').addEventListener('click', () => {
-                document.getElementById('clickResult').textContent = 'Button "Click Me" clicked!';
-            });
-            document.getElementById('btnGreet').addEventListener('click', () => {
-                const name = document.getElementById('name').value || 'Guest';
-                document.getElementById('clickResult').textContent = `Hello, ${name}!`;
-            });
-        </script>
+
     </section>
 
     <!-- Single-select Dropdown Section -->
@@ -263,11 +115,7 @@
         </select>
         <p id="stateResult"></p>
 
-        <script>
-            document.getElementById('statesDropdown').addEventListener('change', (e) => {
-                document.getElementById('stateResult').textContent = 'Selected state: ' + e.target.options[e.target.selectedIndex].text;
-            });
-        </script>
+
     </section>
 
     <!-- Multi-select Dropdown Section -->
@@ -288,12 +136,7 @@
         <button onclick="showSelectedFruits()">Show Selected Fruits</button>
         <p id="fruitsResult"></p>
 
-        <script>
-            function showSelectedFruits() {
-                const selected = Array.from(document.getElementById('fruitsDropdown').selectedOptions).map(opt => opt.text);
-                document.getElementById('fruitsResult').textContent = 'Selected fruits: ' + selected.join(', ');
-            }
-        </script>
+
     </section>
 
     <!-- Alerts, Confirm, Prompt Section -->
@@ -304,26 +147,7 @@
         <button onclick="showPrompt()">Show Prompt</button>
         <p id="alertResult"></p>
 
-        <script>
-            function showAlert() {
-                alert('This is an alert!');
-                document.getElementById('alertResult').textContent = 'Alert was shown and OK clicked';
-            }
 
-            function showConfirm() {
-                const res = confirm('Do you confirm?');
-                document.getElementById('alertResult').textContent = res ? 'User clicked OK on Confirm' : 'User clicked Cancel on Confirm';
-            }
-
-            function showPrompt() {
-                const name = prompt('Enter your name:');
-                if (name) {
-                    document.getElementById('alertResult').textContent = 'User entered: ' + name;
-                } else {
-                    document.getElementById('alertResult').textContent = 'User cancelled the prompt';
-                }
-            }
-        </script>
     </section>
 
     <!-- Table Section -->
@@ -362,22 +186,7 @@
         </table>
         <button onclick="showTableData()">Show Table Data in Console</button>
 
-        <script>
-            function showTableData() {
-                const rows = document.querySelectorAll('#productTable tbody tr');
-                const data = [];
-                rows.forEach(row => {
-                    const cells = row.querySelectorAll('td');
-                    data.push({
-                        product: cells[0].textContent,
-                        price: cells[1].textContent,
-                        stock: cells[2].textContent
-                    });
-                });
-                console.log('Table Data:', data);
-                alert('Table data printed in console!');
-            }
-        </script>
+
     </section>
 
     <!-- Locator All Section -->
@@ -399,20 +208,9 @@
         <button onclick="highlightAllFruits()">Highlight All Fruits</button>
         <p id="locatorAllResult"></p>
 
-        <style>
-            .highlight {
-                background-color: yellow;
-                font-weight: bold;
-            }
-        </style>
 
-        <script>
-            function highlightAllFruits() {
-                const fruits = document.querySelectorAll('#fruitList .fruit');
-                fruits.forEach(fruit => fruit.classList.add('highlight'));
-                document.getElementById('locatorAllResult').textContent = `Highlighted ${fruits.length} fruits. Check the list above!`;
-            }
-        </script>
+
+
 
     </section>
 
@@ -422,7 +220,7 @@
         <p>We have multiple fruit items, some with hidden text and HTML:</p>
 
         <ul id="fruitTextListAdv">
-            <li class="fruitAdv" data-info="apple" id="appleId"><span>Apple</span><span style="display:none">
+            <li class="fruitAdv" data-info="apple" id="appleId"><span>Apple</span><span class="inline-style-6">
                     Kashmir</span></li>
             <li class="fruitAdv" data-info="banana" id="bananaId"><span>Banana</span></li>
             <li class="fruitAdv" data-info="mango"><span>Mango</span><strong>!</strong></li>
@@ -435,28 +233,7 @@
 
         <p id="textDemoResult"></p>
 
-        <script>
-            function showTextDemo() {
-                const fruits = document.querySelectorAll('#fruitTextList .fruit');
 
-                let results = '';
-
-                // single element examples (first element)
-                const first = fruits[0];
-                results += `<b>textContent:</b> ${first.textContent}<br>`; // raw text including hidden
-                results += `<b>innerText:</b> ${first.innerText}<br>`;     // visible text
-                results += `<b>innerHTML:</b> ${first.innerHTML}<br><br>`; // html inside element
-
-                // all elements examples
-                const allTextContents = Array.from(fruits).map(el => el.textContent);
-                const allInnerTexts = Array.from(fruits).map(el => el.innerText);
-
-                results += `<b>allTextContents:</b> [${allTextContents.join(', ')}]<br>`;
-                results += `<b>allInnerTexts:</b> [${allInnerTexts.join(', ')}]<br>`;
-
-                document.getElementById('textDemoResult').innerHTML = results;
-            }
-        </script>
     </section>
 
     <!-- Advanced Locators Section -->
@@ -482,16 +259,7 @@
         <button class="colorBtn" data-color="yellow">Yellow</button>
         <p id="advancedLocatorResult"></p>
 
-        <script>
-            // Filter example: highlight all green buttons
-            const colorButtons = document.querySelectorAll('.colorBtn');
-            colorButtons.forEach(btn => btn.addEventListener('click', (e) => {
-                document.getElementById('advancedLocatorResult').textContent = `Clicked color: ${e.target.dataset.color}`;
-            }));
 
-            // Optional: Pre-highlight the 2nd button (nth)
-            colorButtons[1].style.border = '2px solid #0070f3';
-        </script>
     </section>
 
     <!-- AND / OR Locators Section -->
@@ -500,67 +268,7 @@
         <p>Use <code>.and()</code> to require both locator conditions, <code>.or()</code> to match either locator, and
             <code>.filter()</code> to narrow an existing locator.
         </p>
-        <style>
-            #and-or-locators .live-demo-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-                gap: 16px;
-            }
 
-            #and-or-locators .live-demo-card {
-                border: 1px solid #d7e3f4;
-                border-radius: 8px;
-                padding: 14px;
-                background: #fbfdff;
-            }
-
-            #and-or-locators .match-summary {
-                display: inline-block;
-                margin-top: 8px;
-                padding: 5px 9px;
-                border-radius: 999px;
-                background: #e8f3ff;
-                color: #005bb5;
-                font-weight: bold;
-            }
-
-            #and-or-locators .and-or-button.is-match,
-            #and-or-locators .status-card.is-match,
-            #and-or-locators .filter-row.is-match {
-                outline: 3px solid #22a06b;
-                background: #edf9f3;
-            }
-
-            #and-or-locators .status-card,
-            #and-or-locators .filter-row {
-                padding: 10px;
-                margin: 6px 0;
-                border: 1px solid #ddd;
-                border-radius: 6px;
-                transition: opacity 0.15s, background 0.15s;
-            }
-
-            #and-or-locators .status-card.is-hidden,
-            #and-or-locators .filter-row.is-hidden {
-                display: none;
-            }
-
-            #and-or-locators .status-badge,
-            #and-or-locators .assignee-badge {
-                display: inline-block;
-                margin-left: 6px;
-                padding: 2px 7px;
-                border-radius: 999px;
-                background: #eef1f5;
-                color: #333;
-                font-size: 13px;
-            }
-
-            #and-or-locators .last-clicked {
-                outline: 3px solid #22a06b;
-                background: #edf9f3;
-            }
-        </style>
 
 
 
@@ -574,7 +282,7 @@
 
                 <button data-testid="ck-submit" type="button">Dummy order</button>
                 <button data-testid="pk-submit" type="button">Dummy order</button>
-                
+
                 <button data-testid="ck-submit" type="button">Place order</button>
                 <button data-testid="pk-submit" type="button">Place order</button>
 
@@ -607,49 +315,7 @@
 
         <p id="andOrLocatorResult" aria-live="polite"></p>
 
-        <script>
-            const andOrSection = document.getElementById('and-or-locators');
-            const clickResult = document.getElementById('andOrLocatorResult');
-            const loginToAppAction = document.querySelector('#checkoutOrExample button');
-            let lastClickedTarget;
 
-            const randomNumbers = new Uint32Array(1);
-            window.crypto.getRandomValues(randomNumbers);
-            const randomValue = (randomNumbers[0] % 10) + 1;
-            loginToAppAction.textContent = randomValue < 5 ? 'Login To App' : 'Sign In To App';
-            document.querySelector('#checkoutOrExample .random-login-value').textContent =
-                `Random value: ${randomValue} (${randomValue < 5 ? 'less than 5' : '5 or greater'})`;
-
-            andOrSection.addEventListener('click', (event) => {
-                if (!(event.target instanceof Element)) return;
-
-                const button = event.target.closest('button');
-                if (!button) return;
-
-                let clickedTarget = button;
-                let message;
-
-                if (button.closest('#checkoutAndExample')) {
-                    message = button.dataset.testid === 'checkout-submit'
-                        ? 'AND: clicked "Place order" (the button with the checkout-submit test ID).'
-                        : 'AND: clicked "Place order" (the button without the checkout-submit test ID).';
-                } else if (button.closest('#checkoutOrExample')) {
-                    message = `OR: clicked "${loginToAppAction.textContent}".`;
-                } else {
-                    const product = button.closest('#productFilterExample article');
-                    if (!product) return;
-
-                    clickedTarget = product;
-                    const productName = product.querySelector('h5').textContent.trim();
-                    message = `FILTER: clicked "Add to cart" for "${productName}".`;
-                }
-
-                lastClickedTarget?.classList.remove('last-clicked');
-                clickedTarget.classList.add('last-clicked');
-                lastClickedTarget = clickedTarget;
-                clickResult.textContent = message;
-            });
-        </script>
     </section>
 
     <!-- Same-name Buttons Demo -->
@@ -666,14 +332,7 @@
 
         <p id="sameBtnResult"></p>
 
-        <script>
-            const buttons = document.querySelectorAll('.sameBtn');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    document.getElementById('sameBtnResult').textContent = e.target.dataset.message;
-                });
-            });
-        </script>
+
     </section>
 
     <!-- Checkboxes & Radio Buttons Section -->
@@ -696,25 +355,7 @@
 
         <p id="checkboxRadioResult"></p>
 
-        <script>
-            // Event listeners for checkboxes
-            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(cb => {
-                cb.addEventListener('change', (e) => {
-                    document.getElementById('checkboxRadioResult').textContent =
-                        `Checkbox ${e.target.id} is now ${e.target.checked ? 'checked' : 'unchecked'}`;
-                });
-            });
 
-            // Event listeners for radio buttons
-            const radios = document.querySelectorAll('input[type="radio"]');
-            radios.forEach(rb => {
-                rb.addEventListener('change', (e) => {
-                    document.getElementById('checkboxRadioResult').textContent =
-                        `Radio button ${e.target.id} is now selected`;
-                });
-            });
-        </script>
     </section>
 
     <!-- Advanced Playwright Interactions -->
@@ -726,99 +367,44 @@
         <p id="dblClickResult"></p>
 
         <!-- Drag and Drop -->
-        <div id="dragContainer" style="display:flex; gap:20px; margin-top:10px;">
-            <div id="dragItem" draggable="true"
-                style="width:100px; height:50px; background-color:#0070f3; color:white; display:flex; align-items:center; justify-content:center; cursor:grab;">
+        <div id="dragContainer" class="inline-style-7">
+            <div id="dragItem" draggable="true" class="inline-style-8">
                 Drag Me</div>
-            <div id="dropTarget"
-                style="width:150px; height:50px; border:2px dashed #0070f3; display:flex; align-items:center; justify-content:center;">
+            <div id="dropTarget" class="inline-style-9">
                 Drop Here</div>
         </div>
         <p id="dragResult"></p>
 
         <!-- Hover -->
-        <div id="hoverBox"
-            style="width:150px;height:50px;background:#ccc;margin-top:10px;text-align:center;line-height:50px;">Hover
+        <div id="hoverBox" class="inline-style-10">Hover
             over me</div>
         <p id="hoverResult"></p>
 
         <!-- Date Field -->
-        <input type="date" id="dateField" style="margin-top:10px;">
+        <input type="date" id="dateField" class="inline-style-11">
         <p id="dateResult"></p>
 
         <!-- Menu & Submenu -->
-        <ul id="menu" style="list-style:none;padding:0;margin-top:10px;">
-            <li id="menu1" style="padding:5px;background:#eee;cursor:pointer;">Menu 1
-                <ul class="submenu" style="display:none;list-style:none;padding-left:20px;">
-                    <li style="padding:5px;background:#ddd;cursor:pointer;">Submenu 1-1</li>
-                    <li style="padding:5px;background:#ddd;cursor:pointer;">Submenu 1-2</li>
+        <ul id="menu" class="inline-style-12">
+            <li id="menu1" class="inline-style-13">Menu 1
+                <ul class="submenu inline-style-14">
+                    <li class="inline-style-15">Submenu 1-1</li>
+                    <li class="inline-style-15">Submenu 1-2</li>
                 </ul>
             </li>
-            <li id="menu2" style="padding:5px;background:#eee;cursor:pointer;">Menu 2
-                <ul class="submenu" style="display:none;list-style:none;padding-left:20px;">
-                    <li style="padding:5px;background:#ddd;cursor:pointer;">Submenu 2-1</li>
+            <li id="menu2" class="inline-style-13">Menu 2
+                <ul class="submenu inline-style-14">
+                    <li class="inline-style-15">Submenu 2-1</li>
                 </ul>
             </li>
         </ul>
         <p id="menuResult"></p>
 
         <!-- Shadow DOM -->
-        <div id="shadowHost" style="margin-top:10px;"></div>
+        <div id="shadowHost" class="inline-style-11"></div>
         <p id="shadowResult"></p>
 
-        <script>
-            // Double Click
-            document.getElementById('dblClickBtn').addEventListener('dblclick', () => {
-                document.getElementById('dblClickResult').textContent = 'Button double-clicked!';
-            });
 
-            // Drag and Drop
-            const dragItem = document.getElementById('dragItem');
-            const dropTarget = document.getElementById('dropTarget');
-
-            dragItem.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', 'dragged'); });
-            dropTarget.addEventListener('dragover', (e) => e.preventDefault());
-            dropTarget.addEventListener('drop', (e) => {
-                e.preventDefault();
-                dropTarget.textContent = 'Dropped!';
-                document.getElementById('dragResult').textContent = 'Drag & Drop performed!';
-            });
-
-            // Hover
-            const hoverBox = document.getElementById('hoverBox');
-            hoverBox.addEventListener('mouseenter', () => { document.getElementById('hoverResult').textContent = 'Hovered over box!'; });
-
-            // Date field
-            document.getElementById('dateField').addEventListener('change', (e) => {
-                document.getElementById('dateResult').textContent = 'Selected date: ' + e.target.value;
-            });
-
-            // Menu & Submenu
-            document.querySelectorAll('#menu li').forEach(menu => {
-                menu.addEventListener('mouseenter', () => {
-                    const submenu = menu.querySelector('.submenu');
-                    if (submenu) submenu.style.display = 'block';
-                });
-                menu.addEventListener('mouseleave', () => {
-                    const submenu = menu.querySelector('.submenu');
-                    if (submenu) submenu.style.display = 'none';
-                });
-                menu.querySelectorAll('.submenu li').forEach(sub => {
-                    sub.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        document.getElementById('menuResult').textContent = 'Clicked: ' + sub.textContent;
-                    });
-                });
-            });
-
-            // Shadow DOM
-            const shadowHost = document.getElementById('shadowHost');
-            const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
-            const shadowBtn = document.createElement('button');
-            shadowBtn.textContent = 'Shadow Button';
-            shadowBtn.addEventListener('click', () => { document.getElementById('shadowResult').textContent = 'Shadow button clicked!'; });
-            shadowRoot.appendChild(shadowBtn);
-        </script>
     </section>
 
     <!-- File Upload & Download Section -->
@@ -834,34 +420,7 @@
         <a href="myInfo.txt" download id="downloadLink">Download Sample File</a>
         <p id="downloadResult"></p>
 
-        <script>
-            // File Upload
-            document.getElementById('uploadFile').addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (file) {
-                    document.getElementById('uploadResult').textContent = `Selected file: ${file.name} (${file.type}, ${file.size} bytes)`;
-                } else {
-                    document.getElementById('uploadResult').textContent = 'No file selected';
-                }
-            });
 
-            // File Download
-            document.getElementById('downloadLink').addEventListener('click', (event) => {
-                event.preventDefault();
-                const downloadResult = document.getElementById('downloadResult');
-                const fileContent = 'this is dummy file\nfor downloading purpose\nuse playwright to download this';
-                const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
-                const downloadUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = downloadUrl;
-                link.download = 'myInfo.txt';
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
-                downloadResult.textContent = 'Download initiated!';
-            });
-        </script>
     </section>
 
     <!-- Right Click / Context Menu Section -->
@@ -869,19 +428,12 @@
         <h2>Right Click / Context Menu Demo</h2>
         <p>Right-click the box below to see a context menu action.</p>
 
-        <div id="rightClickBox"
-            style="width:200px;height:100px;background:#eee;border:1px solid #ccc;line-height:100px;text-align:center;cursor:pointer;">
+        <div id="rightClickBox" class="inline-style-16">
             Right Click Me
         </div>
         <p id="rightClickResult"></p>
 
-        <script>
-            const box = document.getElementById('rightClickBox');
-            box.addEventListener('contextmenu', (e) => {
-                e.preventDefault(); // prevent default browser menu
-                document.getElementById('rightClickResult').textContent = 'Right-click detected!';
-            });
-        </script>
+
     </section>
 
     <!-- Modal Box Section -->
@@ -892,9 +444,8 @@
         <button id="openModalBtn">Open Modal</button>
 
         <!-- Modal -->
-        <div id="myModal"
-            style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5); justify-content:center; align-items:center;">
-            <div style="background:white; padding:20px; border-radius:8px; width:300px; text-align:center;">
+        <div id="myModal" class="inline-style-17">
+            <div class="inline-style-18">
                 <p>This is a modal box!</p>
                 <button id="closeModalBtn">Close Modal</button>
             </div>
@@ -902,59 +453,21 @@
 
         <p id="modalResult"></p>
 
-        <script>
-            const modal = document.getElementById('myModal');
-            const openBtn = document.getElementById('openModalBtn');
-            const closeBtn = document.getElementById('closeModalBtn');
-            const result = document.getElementById('modalResult');
 
-            openBtn.addEventListener('click', () => {
-                modal.style.display = 'flex';
-                result.textContent = 'Modal opened';
-            });
-
-            closeBtn.addEventListener('click', () => {
-                modal.style.display = 'none';
-                result.textContent = 'Modal closed';
-            });
-        </script>
     </section>
 
-    <section id="wait-for-hidden-demo" style="background:#f0f8ff; padding:20px; border-radius:8px; margin-bottom:20px;">
-        <h2 style="color:#0070f3;">Wait for Hidden Demo</h2>
+    <section id="wait-for-hidden-demo" class="inline-style-19">
+        <h2 class="inline-style-20">Wait for Hidden Demo</h2>
         <p>Click the button to trigger a message which will appear after 15 seconds and then disappear after 10 seconds:
         </p>
 
-        <button id="showMessageBtn"
-            style="background:#0070f3; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">
+        <button id="showMessageBtn" class="inline-style-21">
             Click Me
         </button>
 
         <div id="messageContainer"></div>
 
-        <script>
-            document.getElementById('showMessageBtn').addEventListener('click', () => {
-                setTimeout(() => {
-                    const msg = document.createElement('div');
-                    msg.id = 'clickMessage';
-                    msg.style.marginTop = '10px';
-                    msg.style.padding = '10px';
-                    msg.style.background = '#d0f0fd';
-                    msg.style.border = '1px solid #0070f3';
-                    msg.style.borderRadius = '4px';
-                    msg.style.color = '#0070f3';
-                    msg.style.fontWeight = 'bold';
-                    msg.innerText = 'This message appeared 35 seconds after click and will disappear after 20 seconds!';
 
-                    document.getElementById('messageContainer').appendChild(msg);
-
-                    // remove after 10s
-                    setTimeout(() => {
-                        msg.remove();
-                    }, 20000);
-                }, 35000);
-            });
-        </script>
     </section>
 
     <section id="table1">
@@ -1170,7 +683,7 @@
     <section id="table3">
         <h2>Table 3 – Delete Row</h2>
 
-        <table border="1" id="mytable3" style="width:100%; border-collapse:collapse;">
+        <table border="1" id="mytable3" class="inline-style-22">
             <thead>
                 <tr>
                     <th>SNo</th>
@@ -1289,12 +802,7 @@
         </table>
     </section>
 
-    <script>
-        function deleteRow(btn) {
-            const row = btn.closest("tr");
-            row.remove();
-        }
-    </script>
+
 
 
 </body>
