@@ -145,30 +145,20 @@
 
     <!-- Test id demo -->
     <section id="data-testid-demo" style="background:#e8f5e9; padding:20px; border-radius:8px; margin-bottom:20px;">
-        <h2 style="color:#2e7d32;">Data TestID Demo</h2>
-        <p>Button with <code>data-testid</code> attribute:</p>
         <button data-testid="myTestBtn" id="testidBtn"
             style="background:#2e7d32; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Click
             Me 1</button>
+        <button data-qa-id="customBtn" id="customTestidBtn"
+            style="background:#f9a825; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Click
+            Me 2</button>
         <div id="testidMsg" style="display:none; margin-top:10px; color:#2e7d32; font-weight:bold;">You clicked the
             button with data-testid!</div>
+        <div id="customTestidMsg" style="display:none; margin-top:10px; color:#f9a825; font-weight:bold;">You clicked
+            the button with custom test ID!</div>
         <script>
             document.getElementById('testidBtn').addEventListener('click', () => {
                 document.getElementById('testidMsg').style.display = 'block';
             });
-        </script>
-    </section>
-
-    <!-- custom Test id demo -->
-    <section id="custom-testid-demo" style="background:#fffde7; padding:20px; border-radius:8px; margin-bottom:20px;">
-        <h2 style="color:#f9a825;">Custom TestID Attribute Demo</h2>
-        <p>Button with <code>data-qa-id</code> as custom test ID attribute:</p>
-        <button data-qa-id="customBtn" id="customTestidBtn"
-            style="background:#f9a825; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">Click
-            Me 2</button>
-        <div id="customTestidMsg" style="display:none; margin-top:10px; color:#f9a825; font-weight:bold;">You clicked
-            the button with custom test ID!</div>
-        <script>
             document.getElementById('customTestidBtn').addEventListener('click', () => {
                 document.getElementById('customTestidMsg').style.display = 'block';
             });
@@ -181,7 +171,7 @@
         <p>This section demonstrates various Playwright <code>getBy*</code> locators.</p>
 
         <!-- getByLabel -->
-        <label for="usernameInput">Username</label>
+        <label for="usernameInput">User Name</label>
         <input type="text" id="usernameInput" placeholder="Enter username"><br>
 
         <!-- getByPlaceholder -->
@@ -481,7 +471,7 @@
         <input type="text" id="username" placeholder="Enter username">
         <label for="password">Password:</label>
         <input type="password" id="password" placeholder="Enter password">
-        <button id="loginBtn">Login</button>
+        <button id="logMeInBtn">Log Me In</button>
 
         <hr>
 
@@ -841,8 +831,7 @@
         <p id="uploadResult"></p>
 
         <!-- File Download -->
-        <a href="/Users/basheermohammad/Desktop/generate_json_files.docx" download id="downloadLink">Download Sample
-            File</a>
+        <a href="myInfo.txt" download id="downloadLink">Download Sample File</a>
         <p id="downloadResult"></p>
 
         <script>
@@ -857,8 +846,20 @@
             });
 
             // File Download
-            document.getElementById('downloadLink').addEventListener('click', () => {
-                document.getElementById('downloadResult').textContent = 'Download initiated!';
+            document.getElementById('downloadLink').addEventListener('click', (event) => {
+                event.preventDefault();
+                const downloadResult = document.getElementById('downloadResult');
+                const fileContent = 'this is dummy file\nfor downloading purpose\nuse playwright to download this';
+                const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+                const downloadUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = 'myInfo.txt';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
+                downloadResult.textContent = 'Download initiated!';
             });
         </script>
     </section>
