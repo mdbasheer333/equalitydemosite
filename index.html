@@ -29,6 +29,8 @@
         <li><a href="#table1">Table 1</a></li>
         <li><a href="#table2">Table 2</a></li>
         <li><a href="#table3">Table 3</a></li>
+        <li><a href="#external-api-data">External API Data</a></li>
+        <li><a href="#delayed-api-data">Delayed API Data</a></li>
     </ul>
 </nav>
 
@@ -820,7 +822,47 @@
         </table>
     </section>
 
+    <!-- External API Data Section -->
+    <section id="external-api-data">
+        <h2>External API Data</h2>
+        <p>Fetch user data from the ReqRes API.</p>
+        <button type="button" id="fetchApiDataBtn">Fetch API Data</button>
+        <p id="apiStatus" role="status" aria-live="polite"></p>
 
+        <table id="apiUsersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Avatar</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="apiUsersTableBody"></tbody>
+        </table>
+    </section>
+
+    <!-- Delayed API Data Section -->
+    <section id="delayed-api-data">
+        <h2>Delayed API Data – Wait for Request / Response</h2>
+        <p>This request is configured to take approximately 20 seconds before returning a response.</p>
+        <button type="button" id="fetchDelayedApiDataBtn">Fetch Delayed API Data</button>
+        <p id="delayedApiStatus" role="status" aria-live="polite"></p>
+
+        <table id="delayedApiUsersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Avatar</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="delayedApiUsersTableBody"></tbody>
+        </table>
+    </section>
 
 
 </body>

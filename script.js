@@ -308,3 +308,115 @@ function deleteRow(btn) {
     const row = btn.closest("tr");
     row.remove();
 }
+
+document.getElementById('fetchApiDataBtn').addEventListener('click', async () => {
+    const button = document.getElementById('fetchApiDataBtn');
+    const status = document.getElementById('apiStatus');
+    const tableBody = document.getElementById('apiUsersTableBody');
+
+    button.disabled = true;
+    status.textContent = 'Loading users...';
+    tableBody.replaceChildren();
+
+    try {
+        const response = await fetch('https://reqres.in/api/users');
+        if (!response.ok) {
+            throw new Error(`API request failed with status ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (!Array.isArray(result.data)) {
+            throw new Error('API returned an unexpected response');
+        }
+
+        result.data.forEach((user) => {
+            const row = document.createElement('tr');
+
+            const idCell = document.createElement('td');
+            idCell.textContent = user.id;
+
+            const avatarCell = document.createElement('td');
+            const avatar = document.createElement('img');
+            avatar.src = user.avatar;
+            avatar.alt = `${user.first_name} ${user.last_name}`;
+            avatar.width = 64;
+            avatar.height = 64;
+            avatar.loading = 'lazy';
+            avatarCell.appendChild(avatar);
+
+            const firstNameCell = document.createElement('td');
+            firstNameCell.textContent = user.first_name;
+
+            const lastNameCell = document.createElement('td');
+            lastNameCell.textContent = user.last_name;
+
+            const emailCell = document.createElement('td');
+            emailCell.textContent = user.email;
+
+            row.append(idCell, avatarCell, firstNameCell, lastNameCell, emailCell);
+            tableBody.appendChild(row);
+        });
+
+        status.textContent = `Loaded ${result.data.length} users successfully.`;
+    } catch (error) {
+        status.textContent = `Unable to fetch users: ${error.message}`;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById('fetchDelayedApiDataBtn').addEventListener('click', async () => {
+    const button = document.getElementById('fetchDelayedApiDataBtn');
+    const status = document.getElementById('delayedApiStatus');
+    const tableBody = document.getElementById('delayedApiUsersTableBody');
+
+    button.disabled = true;
+    status.textContent = 'Request sent. Waiting approximately 20 seconds for the response...';
+    tableBody.replaceChildren();
+
+    try {
+        const response = await fetch('https://reqres.in/api/users?delay=20');
+        if (!response.ok) {
+            throw new Error(`API request failed with status ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (!Array.isArray(result.data)) {
+            throw new Error('API returned an unexpected response');
+        }
+
+        result.data.forEach((user) => {
+            const row = document.createElement('tr');
+
+            const idCell = document.createElement('td');
+            idCell.textContent = user.id;
+
+            const avatarCell = document.createElement('td');
+            const avatar = document.createElement('img');
+            avatar.src = user.avatar;
+            avatar.alt = `${user.first_name} ${user.last_name}`;
+            avatar.width = 64;
+            avatar.height = 64;
+            avatar.loading = 'lazy';
+            avatarCell.appendChild(avatar);
+
+            const firstNameCell = document.createElement('td');
+            firstNameCell.textContent = user.first_name;
+
+            const lastNameCell = document.createElement('td');
+            lastNameCell.textContent = user.last_name;
+
+            const emailCell = document.createElement('td');
+            emailCell.textContent = user.email;
+
+            row.append(idCell, avatarCell, firstNameCell, lastNameCell, emailCell);
+            tableBody.appendChild(row);
+        });
+
+        status.textContent = `Delayed response received. Loaded ${result.data.length} users.`;
+    } catch (error) {
+        status.textContent = `Unable to fetch delayed users: ${error.message}`;
+    } finally {
+        button.disabled = false;
+    }
+});
